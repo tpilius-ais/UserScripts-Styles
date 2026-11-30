@@ -126,6 +126,7 @@ function MonitorBoardTickets()
 }
 
 // TODO comment.  Crappy name and should be refactored.
+// TODO this appears to be notifying if the number of tickets decrease
 function ShouldNotify(parsedRows)
 {
     const notificationsEnabledCheckbox = document.querySelector("#notifications-enabled-checkbox");
@@ -147,6 +148,14 @@ function ShouldNotify(parsedRows)
         prevMap.set(row.ticketNum, row.status);
     }
 
+    // If the row count increased then we should play a sound.
+    if (parsedRows.length > previousRows.length)
+    {
+        //TODO give a better message
+        SendNotification("There are new tickets to look at!");
+        return;
+    }
+
     // If ticket count decreased, only notify if any remaining ticket changed status
     if (parsedRows.length < previousRows.length)
     {
@@ -163,14 +172,6 @@ function ShouldNotify(parsedRows)
         }
 
         // Count decreased and no status changes → do not notify
-        return;
-    }
-
-    // If the row count increased then we should play a sound.
-    if (parsedRows.length > previousRows.length)
-    {
-        //TODO give a better message
-        SendNotification("There are new tickets to look at!");
         return;
     }
 }

@@ -215,6 +215,13 @@ XMLHttpRequest.prototype.open = function ()
 
             const emailAddress = response.data.action.serviceTicketViewModel.companyPodViewModel.emailAddress;
             emailDomain = emailAddress.split("@")[1];
+
+            // Overrides
+            console.log(emailDomain);
+            if (emailDomain === "retirementandinvestment.com")
+            {
+                emailDomain = "retinvgrp.com";
+            }
         }
     });
     open.apply(this, arguments);

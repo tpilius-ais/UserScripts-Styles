@@ -217,7 +217,6 @@ XMLHttpRequest.prototype.open = function ()
             emailDomain = emailAddress.split("@")[1];
 
             // Overrides
-            console.log(emailDomain);
             if (emailDomain === "retirementandinvestment.com")
             {
                 emailDomain = "retinvgrp.com";
